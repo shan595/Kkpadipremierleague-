@@ -378,6 +378,17 @@
           </div>
         </div>
 
+        <!-- Match Status Toggle: Live Now vs Full Time -->
+        <div class="grid grid-cols-2 gap-2 rounded-xl bg-white/5 p-1.5">
+          <button id="status-btn-live" type="button" class="flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition text-slate-300 hover:bg-white/10">
+            <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
+            <span>Live Now (In Progress)</span>
+          </button>
+          <button id="status-btn-final" type="button" class="flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition bg-[#E0FFC2] text-[#064734]">
+            <span>Full Time (Final)</span>
+          </button>
+        </div>
+
         <!-- Match Goalkeepers (Per-Match Selection) -->
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
@@ -630,6 +641,7 @@
     let editingMatchKey = null;
     let editingTeamId = null;
     let modalScorerDraft = {};
+    let modalMatchMode = 'final';
 
     function setSyncStatus(status, label) {
       const dot = document.getElementById('sync-dot');
@@ -802,7 +814,7 @@
 
       const allMatches = [...state.fixtures, state.knockouts.sf1, state.knockouts.sf2, state.knockouts.final];
       allMatches.forEach((m) => {
-        if (!m || !m.played || !m.scorers) return;
+        if (!m || (!m.played && !m.live) || !m.scorers) return;
         Object.entries(m.scorers).forEach(([pid, g]) => {
           if (tally[pid] && g > 0) tally[pid].goals += g;
         });
@@ -964,17 +976,21 @@
         .map((m) => {
           const h = getTeam(m.home);
           const a = getTeam(m.away);
+          const hasScore = m.played || m.live;
+          const statusLabel = m.live
+            ? '<span class="inline-flex items-center gap-1 text-rose-400"><span class="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse"></span>LIVE</span>'
+            : m.played ? 'Final' : 'Upcoming';
           const actionHTML = isOrganizer
             ? `<button type="button" data-edit-match="${m.id}" class="ml-2 rounded-lg border border-[#E0FFC2]/30 bg-[#042f22] px-2.5 py-1 text-xs font-extrabold text-[#E0FFC2] hover:bg-[#E0FFC2] hover:text-[#064734]">
-                 ${m.played ? `${m.homeScore} - ${m.awayScore}` : 'Log Score'}
+                 ${hasScore ? `${m.homeScore} - ${m.awayScore}` : 'Log Score'}
                </button>`
-            : `<span class="ml-2 rounded-lg border border-white/10 bg-[#042f22] px-2.5 py-1 text-xs font-extrabold text-slate-200">
-                 ${m.played ? `${m.homeScore} - ${m.awayScore}` : 'Upcoming'}
+            : `<span class="ml-2 rounded-lg border ${m.live ? 'border-rose-400/40 bg-rose-500/15 text-rose-200' : 'border-white/10 bg-[#042f22] text-slate-200'} px-2.5 py-1 text-xs font-extrabold">
+                 ${hasScore ? `${m.homeScore} - ${m.awayScore}` : 'Upcoming'}
                </span>`;
           return `
-            <div class="flex w-full items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <div class="flex w-full items-center justify-between rounded-xl ${m.live ? 'bg-rose-500/10 ring-1 ring-rose-400/30' : 'bg-white/5'} px-3 py-2.5">
               <div class="min-w-0 flex-1">
-                <div class="text-[10px] font-bold tracking-wider text-[#E0FFC2] uppercase">Match #${m.id} · ${m.played ? 'Final' : 'Upcoming'}</div>
+                <div class="text-[10px] font-bold tracking-wider text-[#E0FFC2] uppercase">Match #${m.id} · ${statusLabel}</div>
                 <div class="mt-0.5 truncate text-xs font-bold text-white">${h.short} vs ${a.short}</div>
               </div>
               ${actionHTML}
@@ -1012,7 +1028,7 @@
                         <div class="text-[10px] text-slate-400">${pair.seedHome}</div>
                       </div>
                     </div>
-                    <span class="text-sm font-black ${ko.played ? 'text-[#E0FFC2]' : 'text-slate-500'}">${ko.played ? ko.homeScore : '-'}</span>
+                    <span class="text-sm font-black ${(ko.played || ko.live) ? 'text-[#E0FFC2]' : 'text-slate-500'}">${(ko.played || ko.live) ? ko.homeScore : '-'}</span>
                   </div>
 
                   <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
@@ -1023,13 +1039,13 @@
                         <div class="text-[10px] text-slate-400">${pair.seedAway}</div>
                       </div>
                     </div>
-                    <span class="text-sm font-black ${ko.played ? 'text-[#E0FFC2]' : 'text-slate-500'}">${ko.played ? ko.awayScore : '-'}</span>
+                    <span class="text-sm font-black ${(ko.played || ko.live) ? 'text-[#E0FFC2]' : 'text-slate-500'}">${(ko.played || ko.live) ? ko.awayScore : '-'}</span>
                   </div>
                 </div>
               </div>
 
               <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
-                <span class="text-[11px] ${ko.played ? 'text-emerald-400' : 'text-slate-400'}">${ko.played ? 'Completed' : ready ? 'Ready to Play' : 'Awaiting Seeds'}</span>
+                <span class="text-[11px] ${ko.live ? 'font-bold text-rose-400' : ko.played ? 'text-emerald-400' : 'text-slate-400'}">${ko.live ? '● LIVE' : ko.played ? 'Completed' : ready ? 'Ready to Play' : 'Awaiting Seeds'}</span>
                 ${
                   isOrganizer
                     ? `<button type="button" data-edit-match="${key}" ${ready ? '' : 'disabled'} class="rounded-lg px-3 py-1 text-xs font-bold transition ${
@@ -1073,8 +1089,8 @@
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-[#E0FFC2] px-2 py-0.5 text-[11px] font-black text-[#064734]">
                       MATCH ${m.id}
                     </span>
-                    <span class="text-[11px] font-semibold ${m.played ? 'text-emerald-400' : 'text-sky-400'}">
-                      ${m.played ? 'Completed' : 'Upcoming'}
+                    <span class="text-[11px] font-semibold ${m.live ? 'inline-flex items-center gap-1 font-bold text-rose-400' : m.played ? 'text-emerald-400' : 'text-sky-400'}">
+                      ${m.live ? '<span class="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse"></span>LIVE' : m.played ? 'Completed' : 'Upcoming'}
                     </span>
                   </div>
 
@@ -1085,8 +1101,8 @@
                     </div>
                     <div class="col-span-1 text-center">
                       ${
-                        m.played
-                          ? `<div class="rounded-lg bg-white/10 px-1.5 py-1 text-sm font-black text-[#E0FFC2]">${m.homeScore}:${m.awayScore}</div>`
+                        (m.played || m.live)
+                          ? `<div class="rounded-lg ${m.live ? 'bg-rose-500/20 ring-1 ring-rose-400/40 text-white' : 'bg-white/10 text-[#E0FFC2]'} px-1.5 py-1 text-sm font-black">${m.homeScore}:${m.awayScore}</div>`
                           : `<span class="text-xs font-black text-[#E0FFC2]">VS</span>`
                       }
                     </div>
@@ -1342,8 +1358,10 @@
       document.getElementById('modal-away-name').textContent = ctx.away.name;
       document.getElementById('modal-home-scorers-label').textContent = `${ctx.home.short} Scorers`;
       document.getElementById('modal-away-scorers-label').textContent = `${ctx.away.short} Scorers`;
-      document.getElementById('modal-home-score').value = ctx.match.played ? ctx.match.homeScore : 0;
-      document.getElementById('modal-away-score').value = ctx.match.played ? ctx.match.awayScore : 0;
+      const showScore = ctx.match.played || ctx.match.live;
+      document.getElementById('modal-home-score').value = showScore ? ctx.match.homeScore : 0;
+      document.getElementById('modal-away-score').value = showScore ? ctx.match.awayScore : 0;
+      setModalMatchMode(ctx.match.live && !ctx.match.played ? 'live' : 'final');
       document.getElementById('modal-home-gk-label').textContent = `${ctx.home.short} GK (This Match)`;
       document.getElementById('modal-away-gk-label').textContent = `${ctx.away.short} GK (This Match)`;
 
@@ -1359,6 +1377,19 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
+    }
+
+    function setModalMatchMode(mode) {
+      modalMatchMode = mode;
+      const liveBtn = document.getElementById('status-btn-live');
+      const finalBtn = document.getElementById('status-btn-final');
+      if (mode === 'live') {
+        liveBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition bg-rose-500 text-white shadow';
+        finalBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition text-slate-300 hover:bg-white/10';
+      } else {
+        liveBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition text-slate-300 hover:bg-white/10';
+        finalBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition bg-[#E0FFC2] text-[#064734] shadow';
+      }
     }
 
     function populateModalGKSelect(selectId, teamId, savedGkId) {
@@ -1588,6 +1619,8 @@
       document.getElementById('close-match-modal').addEventListener('click', closeMatchModal);
       document.getElementById('cancel-match-modal').addEventListener('click', closeMatchModal);
 
+      document.getElementById('status-btn-live').addEventListener('click', () => setModalMatchMode('live'));
+      document.getElementById('status-btn-final').addEventListener('click', () => setModalMatchMode('final'));
       document.getElementById('modal-home-score').addEventListener('input', () => updateModalTallies());
       document.getElementById('modal-away-score').addEventListener('input', () => updateModalTallies());
 
@@ -1606,7 +1639,8 @@
           errEl.classList.remove('hidden');
           return;
         }
-        ctx.match.played = true;
+        ctx.match.played = modalMatchMode === 'final';
+        ctx.match.live = modalMatchMode === 'live';
         ctx.match.homeScore = hScore;
         ctx.match.awayScore = aScore;
         ctx.match.homeGK = document.getElementById('modal-home-gk').value || '';
@@ -1621,6 +1655,7 @@
         const ctx = getMatchContext(editingMatchKey);
         if (!ctx) return;
         ctx.match.played = false;
+        ctx.match.live = false;
         ctx.match.homeScore = 0;
         ctx.match.awayScore = 0;
         ctx.match.homeGK = '';
