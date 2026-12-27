@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> <meta property="og:site_name" content="FRIENDS kk padi" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "FRIENDS kk padi",
-  "alternateName": ["Friends KK Padi", "KK Padi Premier League", "KPL"],
-  "url": "https://kkpadipremierleague.vercel.app/"
-}
-</script>
-
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KK Padi Premier League — Season 6 | Friends KK Padi</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="apple-touch-icon" href="logo.jpg" />
-  <meta name="description" content="FRIENDS KK PADI PRESENTS - KK PADI PREMIER LEAGUE SEASON 6. Follow live match scores, updated Point Table, Match Fixtures, Semifinals, Top Scorers, and Golden Glove Clean Sheets." />
+  <meta property="og:site_name" content="FRIENDS kk padi" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FRIENDS kk padi",
+    "alternateName": ["Friends KK Padi", "KK Padi Premier League", "KPL"],
+    "url": "https://kkpadipremierleague.vercel.app/"
+  }
+  </script>
+  <meta name="description" content="Friends KK Padi presents KK Padi Premier League — official hub for live scores, standings, fixtures, top scorers, Season 6 awards, and champions." />
   <meta name="keywords" content="KK Padi Premier League, KK Padi Premier League Season 6, Friends KK Padi, KPL Season 6, KK Padi football" />
   <meta property="og:title" content="FRIENDS KK PADI PRESENTS - KK PADI PREMIER LEAGUE SEASON 6" />
-  <meta property="og:description" content="FRIENDS KK PADI PRESENTS - KK PADI PREMIER LEAGUE SEASON 6. Live Point Table, Match Fixtures, Semifinals, Top Scorers &amp; Clean Sheets." />
+  <meta property="og:description" content="Friends KK Padi presents KK Padi Premier League — official hub for live scores, standings, fixtures, top scorers, Season 6 awards, and champions." />
   <meta property="og:image" content="logo.jpg" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -189,6 +189,9 @@
 
   <!-- Main Content -->
   <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+
+    <!-- FOTMOB-STYLE LIVE MATCH BANNER (VISIBLE ON ALL TABS WHEN A MATCH IS LIVE) -->
+    <div id="live-match-banner" class="mb-6 hidden space-y-3"></div>
 
     <!-- TAB 1: OVERVIEW & POINT TABLE -->
     <section id="view-overview" class="hidden space-y-6">
@@ -493,6 +496,9 @@
             <span>Full Time (Final)</span>
           </button>
         </div>
+        <p id="modal-live-hint" class="hidden rounded-xl border border-rose-400/35 bg-rose-500/10 px-3 py-2 text-[11px] font-semibold text-rose-200">
+          Live Auto-Sync ON: tapping + or - on any player updates the live score &amp; scorers for everyone immediately.
+        </p>
 
         <!-- Match Goalkeepers (Per-Match Selection) -->
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -647,6 +653,61 @@
         <button id="save-awards-modal" type="button" class="rounded-xl bg-[#E0FFC2] px-5 py-2 text-xs font-extrabold text-[#064734] transition hover:bg-[#d1f7ad]">
           Save Awards
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: VIEW MATCH LINEUPS & SCORERS (FOR EVERYONE) -->
+  <div id="view-match-modal" class="fixed inset-0 z-50 hidden items-center justify-center overscroll-contain bg-black/80 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="glass-card flex max-h-[88vh] w-full max-w-lg flex-col rounded-2xl p-4 sm:p-6">
+      <div class="mb-3 flex shrink-0 items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span id="vm-match-label" class="text-[11px] font-bold tracking-widest text-[#E0FFC2] uppercase">Match #1</span>
+          <h3 class="text-base font-extrabold text-white sm:text-lg">Lineups &amp; Goal Scorers</h3>
+        </div>
+        <button id="close-vm-modal" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="flex-1 space-y-4 overflow-y-auto overscroll-contain pr-1">
+        <div class="grid grid-cols-7 items-center gap-2 rounded-xl bg-white/5 p-4 text-center">
+          <div class="col-span-3">
+            <div id="vm-home-name" class="text-xs font-bold text-white uppercase">Home</div>
+            <div id="vm-home-score" class="mt-1 text-2xl font-black text-[#E0FFC2]">0</div>
+          </div>
+          <div class="col-span-1 text-xs font-black text-slate-400">VS</div>
+          <div class="col-span-3">
+            <div id="vm-away-name" class="text-xs font-bold text-white uppercase">Away</div>
+            <div id="vm-away-score" class="mt-1 text-2xl font-black text-[#E0FFC2]">0</div>
+          </div>
+        </div>
+        <div id="vm-status-line" class="text-center text-xs font-bold text-slate-300"></div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div id="vm-home-scorers-title" class="mb-2 text-[11px] font-bold text-[#E0FFC2] uppercase">Home Scorers</div>
+            <div id="vm-home-scorers-list" class="space-y-1 text-xs text-slate-200"></div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+            <div id="vm-away-scorers-title" class="mb-2 text-[11px] font-bold text-[#E0FFC2] uppercase">Away Scorers</div>
+            <div id="vm-away-scorers-list" class="space-y-1 text-xs text-slate-200"></div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-3">
+          <div class="mb-2 text-[11px] font-bold tracking-widest text-slate-400 uppercase">Starting Lineups</div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <div id="vm-home-lineup-title" class="mb-2 text-[11px] font-bold text-[#E0FFC2] uppercase">Home Lineup</div>
+              <div id="vm-home-lineup-list" class="space-y-1.5 text-xs text-slate-200"></div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <div id="vm-away-lineup-title" class="mb-2 text-[11px] font-bold text-[#E0FFC2] uppercase">Away Lineup</div>
+              <div id="vm-away-lineup-list" class="space-y-1.5 text-xs text-slate-200"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 flex shrink-0 justify-end border-t border-white/10 pt-3">
+        <button id="done-vm-modal" type="button" class="rounded-xl bg-[#E0FFC2] px-5 py-2 text-xs font-extrabold text-[#064734] hover:bg-[#d1f7ad]">Close</button>
       </div>
     </div>
   </div>
@@ -869,6 +930,47 @@
       }
     }
 
+    function applyRemoteSnapshot(remote) {
+      if (!remote || !remote.players || !remote.fixtures) return;
+      if (editingMatchKey !== null || editingTeamId !== null) return;
+      const normalized = {
+        players: remote.players,
+        fixtures: remote.fixtures,
+        knockouts: remote.knockouts || JSON.parse(JSON.stringify(DEFAULT_KNOCKOUTS)),
+        awards: { ...DEFAULT_AWARDS, ...Object.fromEntries(Object.entries(remote.awards || {}).filter(([, v]) => v)) }
+      };
+      if (JSON.stringify(normalized) !== JSON.stringify(state)) {
+        state = normalized;
+        saveLocalState();
+        renderAll();
+      }
+    }
+
+    function startLiveStream() {
+      if (typeof EventSource === 'undefined') return;
+      try {
+        const es = new EventSource(FIREBASE_DB_URL);
+        const handleEvent = (e) => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (!payload || payload.data === null || payload.data === undefined) return;
+            if (payload.path === '/') {
+              applyRemoteSnapshot(payload.data);
+              setSyncStatus('live', 'Live Synced');
+            } else {
+              fetchRemoteState(true);
+            }
+          } catch (err) {}
+        };
+        es.addEventListener('put', handleEvent);
+        es.addEventListener('patch', handleEvent);
+        es.onerror = () => {
+          es.close();
+          setTimeout(startLiveStream, 5000);
+        };
+      } catch (e) {}
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
@@ -1055,6 +1157,33 @@
       );
     }
 
+    function getMatchTeamScorers(match, teamId) {
+      if (!match || !match.scorers || !teamId) return [];
+      const squad = state.players[teamId] || [];
+      return squad
+        .map((p) => ({ name: p.name, goals: match.scorers[p.id] || 0 }))
+        .filter((x) => x.goals > 0);
+    }
+
+    function matchScorersPreviewHTML(match, homeTeam, awayTeam) {
+      if (!match || (!match.played && !match.live)) return '';
+      const hScorers = getMatchTeamScorers(match, homeTeam?.id);
+      const aScorers = getMatchTeamScorers(match, awayTeam?.id);
+      if (hScorers.length === 0 && aScorers.length === 0) return '';
+      const fmtSide = (list, alignRight = false) =>
+        list.map((x) => `<div class="${alignRight ? 'justify-end text-right' : 'justify-start text-left'} flex items-center gap-1 leading-snug text-slate-200">${alignRight ? '' : '<span class="text-[10px]">⚽</span>'}<span class="truncate">${x.name}${x.goals > 1 ? ` <span class="font-bold text-[#E0FFC2]">(${x.goals})</span>` : ''}</span>${alignRight ? '<span class="text-[10px]">⚽</span>' : ''}</div>`).join('');
+      return `
+        <div class="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px]">
+          <div class="space-y-0.5 text-left">
+            ${hScorers.length ? fmtSide(hScorers, false) : ''}
+          </div>
+          <div class="space-y-0.5 text-right">
+            ${aScorers.length ? fmtSide(aScorers, true) : ''}
+          </div>
+        </div>
+      `;
+    }
+
     function teamBadgeHTML(team, size = 'sm') {
       if (!team) {
         const dim = size === 'lg' ? 'h-10 w-10 text-xs' : 'h-7 w-7 text-[10px]';
@@ -1186,7 +1315,7 @@
           const ready = Boolean(pair.home && pair.away);
           const isFinal = key === 'final';
           return `
-            <div class="rounded-2xl border ${isFinal ? 'border-[#E0FFC2]/45 bg-[#E0FFC2]/[0.05]' : 'border-white/10 bg-white/[0.04]'} p-4 flex flex-col justify-between">
+            <div ${!isOrganizer && ready ? `data-view-match="${key}"` : ''} class="rounded-2xl border ${isFinal ? 'border-[#E0FFC2]/45 bg-[#E0FFC2]/[0.05]' : 'border-white/10 bg-white/[0.04]'} p-4 flex flex-col justify-between ${!isOrganizer && ready ? 'cursor-pointer hover:border-[#E0FFC2]/45 transition' : ''}">
               <div>
                 <div class="mb-3 flex items-center justify-between">
                   <span class="rounded-md ${isFinal ? 'bg-[#E0FFC2] text-[#064734]' : 'bg-emerald-400/20 text-emerald-300'} px-2 py-0.5 text-[11px] font-black uppercase">
@@ -1218,18 +1347,39 @@
                     <span class="text-sm font-black ${(ko.played || ko.live) ? 'text-[#E0FFC2]' : 'text-slate-500'}">${(ko.played || ko.live) ? ko.awayScore : '-'}${ko.hasPenalties && (ko.played || ko.live) ? ` <span class="text-[11px] font-bold text-sky-300">(${ko.awayPen || 0})</span>` : ''}</span>
                   </div>
                 </div>
+                ${
+                  (ko.played || ko.live) && ready
+                    ? (matchScorersPreviewHTML(ko, pair.home, pair.away)
+                        ? `<div class="mt-2.5">${matchScorersPreviewHTML(ko, pair.home, pair.away)}</div>`
+                        : (Number(ko.homeScore) === 0 && Number(ko.awayScore) === 0
+                            ? `<div class="mt-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-center text-[11px] font-semibold text-slate-300">${ko.hasPenalties ? 'Goalless (0–0) · Decided on Penalties' : 'Goalless Draw'}</div>`
+                            : ''))
+                    : ''
+                }
               </div>
 
-              <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
-                <span class="text-[11px] ${ko.live ? 'font-bold text-rose-400' : ko.played ? 'text-emerald-400' : 'text-slate-400'}">${ko.live ? '● LIVE' : ko.played ? (ko.hasPenalties ? (ko.tossWinner ? `PEN ${ko.homePen || 0}-${ko.awayPen || 0} · TOSS: ${ko.tossWinner === 'home' ? (pair.home?.short || 'HOME') : (pair.away?.short || 'AWAY')}` : `PEN ${ko.homePen || 0}-${ko.awayPen || 0}`) : 'Completed') : ready ? 'Ready to Play' : 'Awaiting Seeds'}</span>
+              <div class="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+                <div class="text-[11px] leading-snug ${ko.live ? 'font-bold text-rose-400' : ko.played ? 'text-emerald-400' : 'text-slate-400'}">${
+                  ko.live
+                    ? '● LIVE'
+                    : ko.played
+                    ? (ko.hasPenalties
+                        ? `<div>Pen : ${ko.homePen || 0}-${ko.awayPen || 0}</div>${ko.tossWinner ? `<div class="font-bold text-[#E0FFC2]">Toss : ${ko.tossWinner === 'home' ? (pair.home?.name || 'HOME') : (pair.away?.name || 'AWAY')} WON</div>` : ''}`
+                        : 'Completed')
+                    : ready
+                    ? 'Ready to Play'
+                    : 'Awaiting Seeds'
+                }</div>
                 ${
                   isOrganizer
                     ? `<button type="button" data-edit-match="${key}" ${ready ? '' : 'disabled'} class="rounded-lg px-3 py-1 text-xs font-bold transition ${
                         ready ? 'bg-white/10 text-white hover:bg-[#E0FFC2] hover:text-[#064734]' : 'cursor-not-allowed bg-white/5 text-slate-500'
                       }">
-                        ${ko.played ? 'Edit Score' : 'Record Score'}
+                        ${(ko.played || ko.live) ? 'Edit Score' : 'Record Score'}
                       </button>`
-                    : ''
+                    : (ready && (ko.played || ko.live)
+                        ? ``
+                        : '')
                 }
               </div>
             </div>
@@ -1259,7 +1409,7 @@
             const a = getTeam(m.away);
             const scorerCount = Object.values(m.scorers || {}).reduce((acc, v) => acc + v, 0);
             return `
-              <div class="glass-card flex flex-col justify-between rounded-2xl p-4 transition hover:border-[#E0FFC2]/45">
+              <div ${!isOrganizer ? `data-view-match="${m.id}"` : ''} class="glass-card flex flex-col justify-between rounded-2xl p-4 transition hover:border-[#E0FFC2]/45 ${!isOrganizer ? 'cursor-pointer' : ''}">
                 <div>
                   <div class="mb-3 flex items-center justify-between">
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-[#E0FFC2] px-2 py-0.5 text-[11px] font-black text-[#064734]">
@@ -1289,18 +1439,20 @@
                   </div>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                  <span class="text-[11px] text-slate-400">
-                    ${m.played ? `${scorerCount} goal${scorerCount === 1 ? '' : 's'} tagged` : 'League Fixture'}
-                  </span>
-                  ${
-                    isOrganizer
-                      ? `<button type="button" data-edit-match="${m.id}" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#E0FFC2] hover:text-[#064734]">
-                           ${m.played ? 'Edit Score' : 'Record Score'}
-                         </button>`
-                      : ''
-                  }
-                </div>
+                ${
+                  (m.played || m.live) && matchScorersPreviewHTML(m, h, a)
+                    ? `<div class="mt-3 border-t border-white/10 pt-2.5">${matchScorersPreviewHTML(m, h, a)}</div>`
+                    : ''
+                }
+                ${
+                  isOrganizer
+                    ? `<div class="mt-3 flex justify-end border-t border-white/10 pt-2.5">
+                         <button type="button" data-edit-match="${m.id}" class="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-[#E0FFC2] hover:text-[#064734]">
+                           ${(m.played || m.live) ? 'Edit Score' : 'Record Score'}
+                         </button>
+                       </div>`
+                    : ''
+                }
               </div>
             `;
           })
@@ -1517,9 +1669,80 @@
       if (prevS) sSel.value = prevS;
     }
 
+    function renderLiveBanner(standings) {
+      const box = document.getElementById('live-match-banner');
+      if (!box) return;
+      const resolved = resolveKnockoutTeams(standings);
+      const liveMatches = [];
+
+      state.fixtures.forEach((m) => {
+        if (m.live) {
+          liveMatches.push({
+            key: m.id,
+            label: `Match #${m.id}`,
+            home: getTeam(m.home),
+            away: getTeam(m.away),
+            match: m
+          });
+        }
+      });
+
+      ['sf1', 'sf2', 'final'].forEach((k) => {
+        const ko = state.knockouts[k];
+        const pair = resolved[k];
+        if (ko && ko.live && pair && pair.home && pair.away) {
+          liveMatches.push({
+            key: k,
+            label: ko.label,
+            home: pair.home,
+            away: pair.away,
+            match: ko
+          });
+        }
+      });
+
+      if (liveMatches.length === 0) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+      box.innerHTML = liveMatches
+        .map((item) => {
+          const attr = isOrganizer ? `data-edit-match="${item.key}"` : `data-view-match="${item.key}"`;
+          return `
+            <button type="button" ${attr} class="w-full rounded-2xl border border-rose-400/45 bg-gradient-to-r from-rose-950/75 via-[#064734]/90 to-rose-950/75 p-4 text-left shadow-xl transition hover:border-[#E0FFC2]/60">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-black text-rose-300 ring-1 ring-rose-400/40">
+                  <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
+                  LIVE NOW · ${item.label}
+                </span>
+                <span class="text-[11px] font-semibold text-[#E0FFC2]">${isOrganizer ? 'Tap to Update Goal →' : 'Tap for Scorers →'}</span>
+              </div>
+              <div class="grid grid-cols-7 items-center gap-2 py-1">
+                <div class="col-span-3 flex items-center justify-end gap-2 text-right">
+                  <span class="truncate text-xs font-extrabold text-white sm:text-sm">${item.home.name}</span>
+                  ${teamBadgeHTML(item.home)}
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="inline-block rounded-xl bg-black/40 px-2.5 py-1 text-base font-black text-[#E0FFC2] ring-1 ring-white/15 sm:text-lg">${item.match.homeScore} - ${item.match.awayScore}</span>
+                </div>
+                <div class="col-span-3 flex items-center gap-2 text-left">
+                  ${teamBadgeHTML(item.away)}
+                  <span class="truncate text-xs font-extrabold text-white sm:text-sm">${item.away.name}</span>
+                </div>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
     function renderAll() {
       updateOrganizerUI();
       const standings = computeStandings();
+      renderLiveBanner(standings);
       const scorers = computeTopScorers();
       renderKPIs(standings, scorers);
       renderStandings(standings);
@@ -1621,17 +1844,111 @@
       document.body.classList.add('overflow-hidden');
     }
 
-    function setModalMatchMode(mode) {
+    function setModalMatchMode(mode, syncNow = false) {
       modalMatchMode = mode;
       const liveBtn = document.getElementById('status-btn-live');
       const finalBtn = document.getElementById('status-btn-final');
+      const liveHint = document.getElementById('modal-live-hint');
       if (mode === 'live') {
         liveBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition bg-rose-500 text-white shadow';
         finalBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition text-slate-300 hover:bg-white/10';
+        if (liveHint) liveHint.classList.remove('hidden');
       } else {
         liveBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition text-slate-300 hover:bg-white/10';
         finalBtn.className = 'flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-extrabold transition bg-[#E0FFC2] text-[#064734] shadow';
+        if (liveHint) liveHint.classList.add('hidden');
       }
+      updateModalTallies();
+      if (syncNow && mode === 'live') {
+        syncLiveMatchDraft('Match is LIVE');
+      }
+    }
+
+    function syncLiveMatchDraft(toastLabel = 'Live score updated') {
+      const ctx = getMatchContext(editingMatchKey);
+      if (!ctx) return;
+      ctx.match.live = true;
+      ctx.match.played = false;
+      ctx.match.homeScore = Math.max(0, Number(document.getElementById('modal-home-score').value) || 0);
+      ctx.match.awayScore = Math.max(0, Number(document.getElementById('modal-away-score').value) || 0);
+      ctx.match.homeGK = document.getElementById('modal-home-gk').value || '';
+      ctx.match.awayGK = document.getElementById('modal-away-gk').value || '';
+      ctx.match.scorers = { ...modalScorerDraft };
+      renderAll();
+      saveAndSyncState(toastLabel);
+    }
+
+    function openViewMatchModal(key) {
+      const parsedKey = /^\d+$/.test(String(key)) ? Number(key) : String(key);
+      const ctx = getMatchContext(parsedKey);
+      if (!ctx) return;
+      const m = ctx.match;
+      const showScore = m.played || m.live;
+      document.getElementById('vm-match-label').textContent = ctx.title;
+      document.getElementById('vm-home-name').textContent = ctx.home.name;
+      document.getElementById('vm-away-name').textContent = ctx.away.name;
+      document.getElementById('vm-home-score').textContent = showScore ? m.homeScore : '-';
+      document.getElementById('vm-away-score').textContent = showScore ? m.awayScore : '-';
+      document.getElementById('vm-home-scorers-title').textContent = `${ctx.home.short} Scorers`;
+      document.getElementById('vm-away-scorers-title').textContent = `${ctx.away.short} Scorers`;
+
+      const statusEl = document.getElementById('vm-status-line');
+      const tossTeamName = m.tossWinner === 'home' ? ctx.home.name : m.tossWinner === 'away' ? ctx.away.name : '';
+      statusEl.innerHTML = m.live
+        ? '<span class="inline-flex items-center gap-1.5 text-rose-400"><span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>LIVE NOW</span>'
+        : m.played
+        ? (m.hasPenalties
+            ? `<div>Full Time · Pen : ${m.homePen || 0}-${m.awayPen || 0}</div>${tossTeamName ? `<div class="mt-0.5 text-[#E0FFC2]">Toss : ${tossTeamName} WON</div>` : ''}`
+            : 'Full Time')
+        : 'Upcoming Match';
+
+      const renderList = (tid, elId) => {
+        const list = getMatchTeamScorers(m, tid);
+        const el = document.getElementById(elId);
+        el.innerHTML = list.length
+          ? list.map((x) => `<div class="flex items-center justify-between"><span>${x.name}</span><span class="font-black text-[#E0FFC2]">${x.goals}</span></div>`).join('')
+          : '<div class="text-slate-400">No goals recorded</div>';
+      };
+      renderList(ctx.home.id, 'vm-home-scorers-list');
+      renderList(ctx.away.id, 'vm-away-scorers-list');
+
+      document.getElementById('vm-home-lineup-title').textContent = `${ctx.home.short} Lineup`;
+      document.getElementById('vm-away-lineup-title').textContent = `${ctx.away.short} Lineup`;
+      const renderLineup = (tid, elId, activeGkId) => {
+        const squad = state.players[tid] || [];
+        const el = document.getElementById(elId);
+        if (!squad.length) {
+          el.innerHTML = '<div class="text-slate-400">No players listed</div>';
+          return;
+        }
+        el.innerHTML = squad.map((p) => {
+          const isMatchGK = activeGkId ? p.id === activeGkId : Boolean(p.isGK);
+          const goals = (m.scorers && m.scorers[p.id]) ? m.scorers[p.id] : 0;
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-lg bg-white/[0.04] px-2.5 py-1.5">
+              <div class="flex min-w-0 items-center gap-1.5">
+                <span class="truncate font-semibold text-white">${p.name}</span>
+                ${p.isCaptain ? '<span class="shrink-0 rounded bg-amber-400 px-1 py-0.5 text-[9px] font-black text-slate-950">C</span>' : ''}
+                ${isMatchGK ? '<span class="shrink-0 rounded bg-sky-400/20 px-1 py-0.5 text-[9px] font-black text-sky-300 ring-1 ring-sky-400/40">GK</span>' : ''}
+              </div>
+              ${goals > 0 ? `<span class="shrink-0 text-[10px] font-bold text-[#E0FFC2]">⚽${goals > 1 ? ` ${goals}` : ''}</span>` : ''}
+            </div>
+          `;
+        }).join('');
+      };
+      renderLineup(ctx.home.id, 'vm-home-lineup-list', m.homeGK || '');
+      renderLineup(ctx.away.id, 'vm-away-lineup-list', m.awayGK || '');
+
+      const modal = document.getElementById('view-match-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeViewMatchModal() {
+      document.getElementById('view-match-modal').classList.add('hidden');
+      document.getElementById('view-match-modal').classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
     }
 
     function populateModalGKSelect(selectId, teamId, savedGkId) {
@@ -1653,7 +1970,7 @@
             <div class="flex items-center justify-between rounded-lg bg-white/5 px-2.5 py-1.5 text-xs">
               <span class="truncate pr-2 font-medium text-slate-200">#${p.number} ${p.name}</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-goal-delta="-1" data-pid="${p.id}" class="flex h-6 w-6 items-center justify-center rounded bg-white/10 font-bold text-slate-200 hover:bg-white/20">-</button>
+                <button type="button" data-goal-delta="-1" data-pid="${p.id}" data-team-id="${teamId}" class="flex h-6 w-6 items-center justify-center rounded bg-white/10 font-bold text-slate-200 hover:bg-white/20">-</button>
                 <span id="draft-g-${p.id}" class="w-4 text-center font-extrabold text-[#E0FFC2]">${goals}</span>
                 <button type="button" data-goal-delta="1" data-pid="${p.id}" data-team-id="${teamId}" class="flex h-6 w-6 items-center justify-center rounded bg-white/10 font-bold text-slate-200 hover:bg-[#E0FFC2] hover:text-[#064734] disabled:cursor-not-allowed disabled:opacity-35">+</button>
               </div>
@@ -1682,11 +1999,12 @@
       hEl.className = `text-[11px] font-bold ${hAssigned === hScore ? 'text-emerald-400' : 'text-rose-400'}`;
       aEl.className = `text-[11px] font-bold ${aAssigned === aScore ? 'text-emerald-400' : 'text-rose-400'}`;
 
+      const isLive = modalMatchMode === 'live';
       document.querySelectorAll(`[data-goal-delta="1"][data-team-id="${hId}"]`).forEach((btn) => {
-        btn.disabled = hAssigned >= hScore;
+        btn.disabled = !isLive && hAssigned >= hScore;
       });
       document.querySelectorAll(`[data-goal-delta="1"][data-team-id="${aId}"]`).forEach((btn) => {
-        btn.disabled = aAssigned >= aScore;
+        btn.disabled = !isLive && aAssigned >= aScore;
       });
 
       document.getElementById('modal-score-error').classList.add('hidden');
@@ -1788,7 +2106,8 @@
       populateFilterSelects();
       renderAll();
       fetchRemoteState(false);
-      setInterval(() => fetchRemoteState(true), 10000);
+      startLiveStream();
+      setInterval(() => fetchRemoteState(true), 5000);
 
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1833,13 +2152,16 @@
         const squadBtn = e.target.closest('[data-edit-squad]');
         if (squadBtn) openSquadModal(squadBtn.dataset.editSquad);
 
+        const viewMatchBtn = e.target.closest('[data-view-match]');
+        if (viewMatchBtn) openViewMatchModal(viewMatchBtn.dataset.viewMatch);
+
         const deltaBtn = e.target.closest('[data-goal-delta]');
         if (deltaBtn && !deltaBtn.disabled) {
           const pid = deltaBtn.dataset.pid;
           const delta = Number(deltaBtn.dataset.goalDelta);
-          if (delta > 0) {
-            const tid = deltaBtn.dataset.teamId;
-            const ctx = getMatchContext(editingMatchKey);
+          const tid = deltaBtn.dataset.teamId;
+          const ctx = getMatchContext(editingMatchKey);
+          if (delta > 0 && modalMatchMode !== 'live') {
             const maxScore = tid === ctx?.home.id
               ? Math.max(0, Number(document.getElementById('modal-home-score').value) || 0)
               : Math.max(0, Number(document.getElementById('modal-away-score').value) || 0);
@@ -1850,7 +2172,16 @@
           modalScorerDraft[pid] = next;
           const span = document.getElementById(`draft-g-${pid}`);
           if (span) span.textContent = next;
-          updateModalTallies();
+
+          if (modalMatchMode === 'live' && ctx) {
+            const newSum = (state.players[tid] || []).reduce((acc, p) => acc + (modalScorerDraft[p.id] || 0), 0);
+            if (tid === ctx.home.id) document.getElementById('modal-home-score').value = newSum;
+            if (tid === ctx.away.id) document.getElementById('modal-away-score').value = newSum;
+            updateModalTallies();
+            syncLiveMatchDraft('Live goal synced');
+          } else {
+            updateModalTallies();
+          }
         }
       });
 
@@ -1858,6 +2189,8 @@
       document.getElementById('fixture-status-filter').addEventListener('change', () => renderFixtures(computeStandings()));
       document.getElementById('scorer-team-filter').addEventListener('change', () => { renderScorers(computeTopScorers()); renderCleanSheets(computeCleanSheets()); });
 
+      document.getElementById('close-vm-modal').addEventListener('click', closeViewMatchModal);
+      document.getElementById('done-vm-modal').addEventListener('click', closeViewMatchModal);
       document.getElementById('close-match-modal').addEventListener('click', closeMatchModal);
       document.getElementById('cancel-match-modal').addEventListener('click', closeMatchModal);
 
@@ -1866,7 +2199,7 @@
         penInputs.classList.toggle('hidden', !e.target.checked);
         penInputs.classList.toggle('grid', e.target.checked);
       });
-      document.getElementById('status-btn-live').addEventListener('click', () => setModalMatchMode('live'));
+      document.getElementById('status-btn-live').addEventListener('click', () => setModalMatchMode('live', true));
       document.getElementById('status-btn-final').addEventListener('click', () => setModalMatchMode('final'));
       document.getElementById('modal-home-score').addEventListener('input', () => updateModalTallies());
       document.getElementById('modal-away-score').addEventListener('input', () => updateModalTallies());
