@@ -146,18 +146,18 @@
 
         <!-- Quick KPI Summary -->
         <div class="grid w-full grid-cols-3 gap-2 md:w-auto md:min-w-[400px]">
-          <div class="glass-card flex flex-col justify-center rounded-xl border border-amber-400/45 bg-amber-500/[0.11] px-2.5 py-3 text-center">
+          <button id="kpi-card-champ" type="button" class="glass-card flex cursor-pointer flex-col justify-center rounded-xl border border-amber-400/45 bg-amber-500/[0.11] px-2.5 py-3 text-center transition hover:scale-[1.03] hover:border-amber-300">
             <div class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">Champions</div>
             <div id="kpi-matches" class="mt-1 text-[11px] font-extrabold leading-tight text-amber-200 sm:text-xs">—</div>
-          </div>
-          <div class="glass-card flex flex-col justify-center rounded-xl border border-slate-300/35 bg-slate-300/[0.08] px-2.5 py-3 text-center">
+          </button>
+          <button id="kpi-card-runner" type="button" class="glass-card flex cursor-pointer flex-col justify-center rounded-xl border border-slate-300/35 bg-slate-300/[0.08] px-2.5 py-3 text-center transition hover:scale-[1.03] hover:border-white/70">
             <div class="text-[10px] font-bold tracking-wider text-slate-300 uppercase">Runners</div>
             <div id="kpi-leader" class="mt-1 text-[11px] font-extrabold leading-tight text-white sm:text-xs">—</div>
-          </div>
-          <div class="glass-card flex flex-col justify-center rounded-xl border border-sky-400/40 bg-sky-500/[0.10] px-2.5 py-3 text-center">
+          </button>
+          <button id="kpi-card-shield" type="button" class="glass-card flex cursor-pointer flex-col justify-center rounded-xl border border-sky-400/40 bg-sky-500/[0.10] px-2.5 py-3 text-center transition hover:scale-[1.03] hover:border-sky-300">
             <div class="text-[10px] font-bold tracking-wider text-sky-300 uppercase">Shield</div>
             <div id="kpi-scorer" class="mt-1 text-[11px] font-extrabold leading-tight text-sky-200 sm:text-xs">—</div>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -200,12 +200,25 @@
 
         <!-- Left / Primary (2 cols): Point Table -->
         <div class="glass-card rounded-2xl p-4 sm:p-6 lg:col-span-2">
-          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">Point Table</h2>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-              Semifinal Zone (Top 4)
-            </span>
+          <div class="mb-4 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="h-7 w-1.5 rounded-full bg-gradient-to-b from-[#E0FFC2] to-emerald-400 shadow-[0_0_12px_rgba(224,255,194,0.55)]"></span>
+              <h2 class="bg-gradient-to-r from-white via-[#E0FFC2] to-emerald-300 bg-clip-text text-xl font-black tracking-wider text-transparent uppercase sm:text-2xl">Point Table</h2>
+              <span class="h-px flex-1 bg-gradient-to-r from-[#E0FFC2]/30 to-transparent"></span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-400/25 bg-gradient-to-r from-emerald-500/15 via-emerald-500/[0.06] to-transparent px-3 py-2">
+              <div class="flex items-center gap-2">
+                <span class="relative flex h-2 w-2">
+                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                  <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                </span>
+                <span class="text-[11px] font-extrabold tracking-wide text-emerald-300 uppercase">Semifinal Zone · Top 4</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="rounded-md border border-[#E0FFC2]/30 bg-[#021b14]/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#E0FFC2]">1 vs 4</span>
+                <span class="rounded-md border border-[#E0FFC2]/30 bg-[#021b14]/90 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#E0FFC2]">2 vs 3</span>
+              </div>
+            </div>
           </div>
 
           <div class="overflow-x-auto rounded-xl border border-[#E0FFC2]/25 bg-[#021b14]/80 shadow-inner">
@@ -284,7 +297,6 @@
       <div class="space-y-4 border-t border-[#E0FFC2]/15 pt-6">
         <div>
           <h2 class="text-xl font-extrabold text-white">Semifinal &amp; Final</h2>
-          <p class="text-xs font-semibold text-slate-300">1 vs 4 · 2 vs 3</p>
         </div>
         <div id="knockout-list" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
       </div>
@@ -709,6 +721,43 @@
       </div>
       <div class="mt-3 flex shrink-0 justify-end border-t border-white/10 pt-3">
         <button id="done-vm-modal" type="button" class="rounded-xl bg-[#E0FFC2] px-5 py-2 text-xs font-extrabold text-[#064734] hover:bg-[#d1f7ad]">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: TEAM SQUAD & STAFF POPUP (FROM CHAMPIONS / RUNNERS / SHIELD) -->
+  <div id="team-squad-modal" class="fixed inset-0 z-50 hidden items-center justify-center overscroll-contain bg-black/80 p-3 sm:p-4 backdrop-blur-sm">
+    <div id="tsm-card" class="glass-card flex max-h-[88vh] w-full max-w-md flex-col rounded-2xl border border-white/15 p-4 sm:p-6 shadow-2xl">
+      <div class="mb-3 flex shrink-0 items-center justify-between border-b border-white/10 pb-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="tsm-badge"></div>
+          <div class="min-w-0">
+            <div id="tsm-honor" class="text-[10px] font-black tracking-widest uppercase"></div>
+            <h3 id="tsm-name" class="truncate text-base font-extrabold text-white sm:text-lg">Team Name</h3>
+          </div>
+        </div>
+        <button id="close-tsm-modal" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="flex-1 space-y-4 overflow-y-auto overscroll-contain pr-1">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+            <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Manager</div>
+            <div id="tsm-manager" class="mt-0.5 text-sm font-extrabold text-white">—</div>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+            <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">Asst. Manager</div>
+            <div id="tsm-asst" class="mt-0.5 text-sm font-extrabold text-white">—</div>
+          </div>
+        </div>
+        <div>
+          <div class="mb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase">Squad Players</div>
+          <div id="tsm-players" class="space-y-1.5"></div>
+        </div>
+      </div>
+      <div class="mt-3 flex shrink-0 justify-end border-t border-white/10 pt-3">
+        <button id="done-tsm-modal" type="button" class="rounded-xl bg-[#E0FFC2] px-5 py-2 text-xs font-extrabold text-[#064734] hover:bg-[#d1f7ad]">Close</button>
       </div>
     </div>
   </div>
@@ -1220,6 +1269,60 @@
 
       const topTeam = standings[0];
       document.getElementById('kpi-scorer').textContent = playedCount > 0 && topTeam ? topTeam.team.name : '—';
+
+      const findTeamId = (nm) => (DEFAULT_TEAMS.find((t) => t.name.toUpperCase() === String(nm).toUpperCase()) || {}).id || '';
+      const openTeamPopup = (tid, honorLabel, accent) => {
+        const team = DEFAULT_TEAMS.find((t) => t.id === tid);
+        if (!team) return;
+        const card = document.getElementById('tsm-card');
+        card.className = 'glass-card flex max-h-[88vh] w-full max-w-md flex-col rounded-2xl p-4 sm:p-6 shadow-2xl border-2 ' +
+          (accent === 'gold' ? 'border-amber-400/60 bg-gradient-to-br from-amber-500/15 via-[#07261c] to-[#031c15]'
+            : accent === 'silver' ? 'border-slate-300/50 bg-gradient-to-br from-slate-300/15 via-[#07261c] to-[#031c15]'
+            : 'border-sky-400/55 bg-gradient-to-br from-sky-500/15 via-[#07261c] to-[#031c15]');
+        const honorEl = document.getElementById('tsm-honor');
+        honorEl.textContent = honorLabel;
+        honorEl.className = 'text-[10px] font-black tracking-widest uppercase ' +
+          (accent === 'gold' ? 'text-amber-300' : accent === 'silver' ? 'text-slate-200' : 'text-sky-300');
+        document.getElementById('tsm-badge').innerHTML = teamBadgeHTML(team, 'lg');
+        document.getElementById('tsm-name').textContent = team.name;
+        document.getElementById('tsm-manager').textContent = team.manager || '—';
+        document.getElementById('tsm-asst').textContent = team.assistantManager || '—';
+        const squad = state.players[tid] || [];
+        document.getElementById('tsm-players').innerHTML = squad.map((p) => `
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs">
+            <span class="font-bold text-white">${p.name}</span>
+            <div class="flex items-center gap-1">
+              ${p.isCaptain ? '<span class="rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-black text-slate-950">C</span>' : ''}
+              ${p.isGK ? '<span class="rounded bg-sky-400/20 px-1.5 py-0.5 text-[9px] font-black text-sky-300 ring-1 ring-sky-400/40">GK</span>' : ''}
+            </div>
+          </div>
+        `).join('');
+        const modal = document.getElementById('team-squad-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        if (window.lucide) lucide.createIcons();
+      };
+      const closeTeamPopup = () => {
+        const modal = document.getElementById('team-squad-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      };
+      const cModalClose = document.getElementById('close-tsm-modal');
+      const dModalClose = document.getElementById('done-tsm-modal');
+      const tsmModalEl = document.getElementById('team-squad-modal');
+      if (cModalClose) cModalClose.onclick = closeTeamPopup;
+      if (dModalClose) dModalClose.onclick = closeTeamPopup;
+      if (tsmModalEl) tsmModalEl.onclick = (e) => { if (e.target === tsmModalEl) closeTeamPopup(); };
+
+      const cBtn = document.getElementById('kpi-card-champ');
+      const rBtn = document.getElementById('kpi-card-runner');
+      const sBtn = document.getElementById('kpi-card-shield');
+      if (cBtn) cBtn.onclick = () => openTeamPopup(findTeamId(champName), '🏆 Champions', 'gold');
+      if (rBtn) rBtn.onclick = () => openTeamPopup(findTeamId(runnerName), '🥈 Runners-Up', 'silver');
+      if (sBtn) sBtn.onclick = () => openTeamPopup(topTeam ? topTeam.team.id : '', '🛡️ Shield Winner', 'sky');
     }
 
     function renderStandings(standings) {
@@ -1634,7 +1737,7 @@
         const squad = state.players[t.id] || [];
         const info = rankMap[t.id];
         return `
-          <div class="glass-card flex flex-col justify-between rounded-2xl p-5">
+          <div id="team-card-${t.id}" class="glass-card flex flex-col justify-between rounded-2xl p-5 transition">
             <div>
               <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
                 <div class="flex items-center gap-3">
