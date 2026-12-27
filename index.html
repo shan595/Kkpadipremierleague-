@@ -145,18 +145,18 @@
         </div>
 
         <!-- Quick KPI Summary -->
-        <div class="grid w-full grid-cols-3 gap-2.5 md:w-auto md:min-w-[340px]">
-          <div class="glass-card rounded-xl px-3.5 py-3 text-center">
-            <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">League</div>
-            <div id="kpi-matches" class="mt-0.5 text-lg font-extrabold text-white sm:text-xl">0 / 9</div>
+        <div class="grid w-full grid-cols-3 gap-2 md:w-auto md:min-w-[400px]">
+          <div class="glass-card flex flex-col justify-center rounded-xl border border-amber-400/45 bg-amber-500/[0.11] px-2.5 py-3 text-center">
+            <div class="text-[10px] font-bold tracking-wider text-amber-300 uppercase">Champions</div>
+            <div id="kpi-matches" class="mt-1 text-[11px] font-extrabold leading-tight text-amber-200 sm:text-xs">—</div>
           </div>
-          <div class="glass-card rounded-xl px-3.5 py-3 text-center">
-            <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Leader</div>
-            <div id="kpi-leader" class="mt-0.5 truncate text-sm font-bold text-[#E0FFC2] sm:text-base">—</div>
+          <div class="glass-card flex flex-col justify-center rounded-xl border border-slate-300/35 bg-slate-300/[0.08] px-2.5 py-3 text-center">
+            <div class="text-[10px] font-bold tracking-wider text-slate-300 uppercase">Runners</div>
+            <div id="kpi-leader" class="mt-1 text-[11px] font-extrabold leading-tight text-white sm:text-xs">—</div>
           </div>
-          <div class="glass-card rounded-xl px-3.5 py-3 text-center">
-            <div class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">Top Scorer</div>
-            <div id="kpi-scorer" class="mt-0.5 truncate text-sm font-bold text-emerald-400 sm:text-base">—</div>
+          <div class="glass-card flex flex-col justify-center rounded-xl border border-sky-400/40 bg-sky-500/[0.10] px-2.5 py-3 text-center">
+            <div class="text-[10px] font-bold tracking-wider text-sky-300 uppercase">Shield</div>
+            <div id="kpi-scorer" class="mt-1 text-[11px] font-extrabold leading-tight text-sky-200 sm:text-xs">—</div>
           </div>
         </div>
       </div>
@@ -173,11 +173,11 @@
         </button>
         <button type="button" data-tab="fixtures" class="tab-btn inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/10">
           <i data-lucide="calendar-days" class="h-4 w-4"></i>
-          <span>Fixtures &amp; Semifinals</span>
+          <span>Fixtures</span>
         </button>
         <button type="button" data-tab="scorers" class="tab-btn inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/10">
           <i data-lucide="award" class="h-4 w-4"></i>
-          <span>Scorers &amp; GK</span>
+          <span>Player Stats</span>
         </button>
         <button type="button" data-tab="teams" class="tab-btn inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/10">
           <i data-lucide="users" class="h-4 w-4"></i>
@@ -201,11 +201,8 @@
         <!-- Left / Primary (2 cols): Point Table -->
         <div class="glass-card rounded-2xl p-4 sm:p-6 lg:col-span-2">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">League Point Table</h2>
-              <p class="text-xs text-slate-400">Win = 3 pts · Draw = 1 pt · Top 4 qualify for Semifinals (1 vs 4, 2 vs 3)</p>
-            </div>
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+            <h2 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">Point Table</h2>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
               <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
               Semifinal Zone (Top 4)
             </span>
@@ -286,8 +283,8 @@
       <!-- Knockout Bracket Section (After League Matches) -->
       <div class="space-y-4 border-t border-[#E0FFC2]/15 pt-6">
         <div>
-          <h2 class="text-xl font-extrabold text-white">Semifinals &amp; Grand Final (After League Matches)</h2>
-          <p class="text-xs text-slate-300">Top 4 teams from the Point Table qualify: <span class="font-bold text-[#E0FFC2]">Semifinal 1 (1 vs 4)</span> &amp; <span class="font-bold text-[#E0FFC2]">Semifinal 2 (2 vs 3)</span>.</p>
+          <h2 class="text-xl font-extrabold text-white">Semifinal &amp; Final</h2>
+          <p class="text-xs font-semibold text-slate-300">1 vs 4 · 2 vs 3</p>
         </div>
         <div id="knockout-list" class="grid grid-cols-1 gap-4 md:grid-cols-3"></div>
       </div>
@@ -363,6 +360,10 @@
 
     <!-- TAB 5: KPL SEASON 6 AWARDS (DEDICATED PAGE) -->
     <section id="view-awards" class="space-y-6">
+      <div class="glass-card relative overflow-hidden rounded-2xl border border-amber-400/35 bg-gradient-to-r from-amber-500/15 via-[#064734]/75 to-amber-500/10 px-5 py-5 text-center shadow-xl sm:py-6">
+        <div class="text-[11px] font-extrabold tracking-[0.22em] text-amber-300 uppercase">🏆 KK Padi Premier League Season 6 Champions</div>
+        <div class="mt-1.5 text-2xl font-black tracking-wide text-[#E0FFC2] sm:text-3xl">ELITE FALCONS FC</div>
+      </div>
       <div class="glass-card gold-glow rounded-2xl p-4 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -1195,13 +1196,30 @@
 
     function renderKPIs(standings, scorers) {
       const playedCount = state.fixtures.filter((f) => f.played).length;
-      document.getElementById('kpi-matches').textContent = `${playedCount} / ${state.fixtures.length}`;
+      let champName = 'ELITE FALCONS FC';
+      let runnerName = 'THUNDER WARRIOR FC';
+      const fin = state.knockouts?.final;
+      if (fin && fin.played) {
+        const res = resolveKnockoutTeams(standings).final;
+        if (res.home && res.away) {
+          let homeWon = null;
+          if (Number(fin.homeScore) > Number(fin.awayScore)) homeWon = true;
+          else if (Number(fin.awayScore) > Number(fin.homeScore)) homeWon = false;
+          else if (fin.hasPenalties) {
+            if (Number(fin.homePen || 0) > Number(fin.awayPen || 0)) homeWon = true;
+            else if (Number(fin.awayPen || 0) > Number(fin.homePen || 0)) homeWon = false;
+            else if (fin.tossWinner === 'home') homeWon = true;
+            else if (fin.tossWinner === 'away') homeWon = false;
+          }
+          if (homeWon === true) { champName = res.home.name; runnerName = res.away.name; }
+          else if (homeWon === false) { champName = res.away.name; runnerName = res.home.name; }
+        }
+      }
+      document.getElementById('kpi-matches').textContent = champName;
+      document.getElementById('kpi-leader').textContent = runnerName;
 
       const topTeam = standings[0];
-      document.getElementById('kpi-leader').textContent = playedCount > 0 ? `${topTeam.team.short} (${topTeam.pts} pts)` : 'Kickoff Ready';
-
-      const topScorer = scorers[0];
-      document.getElementById('kpi-scorer').textContent = topScorer && topScorer.goals > 0 ? `${topScorer.player.name} (${topScorer.goals})` : 'No Goals Yet';
+      document.getElementById('kpi-scorer').textContent = playedCount > 0 && topTeam ? topTeam.team.name : '—';
     }
 
     function renderStandings(standings) {
@@ -1315,61 +1333,74 @@
           const ready = Boolean(pair.home && pair.away);
           const isFinal = key === 'final';
           return `
-            <div ${!isOrganizer && ready ? `data-view-match="${key}"` : ''} class="rounded-2xl border ${isFinal ? 'border-[#E0FFC2]/45 bg-[#E0FFC2]/[0.05]' : 'border-white/10 bg-white/[0.04]'} p-4 flex flex-col justify-between ${!isOrganizer && ready ? 'cursor-pointer hover:border-[#E0FFC2]/45 transition' : ''}">
+            <div ${!isOrganizer && ready ? `data-view-match="${key}"` : ''} class="rounded-2xl border ${isFinal ? 'border-2 border-amber-400/70 bg-gradient-to-br from-amber-500/20 via-[#1f1606]/90 to-[#04241a]/95 shadow-[0_12px_36px_-10px_rgba(245,158,11,0.4)]' : 'border-white/10 bg-white/[0.04]'} p-4 flex flex-col justify-between ${!isOrganizer && ready ? (isFinal ? 'cursor-pointer hover:border-amber-300 transition' : 'cursor-pointer hover:border-[#E0FFC2]/45 transition') : ''}">
               <div>
                 <div class="mb-3 flex items-center justify-between">
-                  <span class="rounded-md ${isFinal ? 'bg-[#E0FFC2] text-[#064734]' : 'bg-emerald-400/20 text-emerald-300'} px-2 py-0.5 text-[11px] font-black uppercase">
-                    ${ko.label}
+                  <span class="rounded-md ${isFinal ? 'bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-slate-950 shadow' : 'bg-emerald-400/20 text-emerald-300'} px-2 py-0.5 text-[11px] font-black uppercase">
+                    ${isFinal ? '🏆 ' + ko.label : ko.label}
                   </span>
-                  <span class="text-[11px] font-semibold text-slate-400">${ko.subtitle}</span>
+                  ${isFinal ? '' : `<span class="text-[11px] font-semibold text-slate-400">${ko.subtitle}</span>`}
                 </div>
 
                 <div class="space-y-2">
-                  <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
+                  <div class="flex items-center justify-between rounded-xl ${isFinal ? 'border border-amber-400/20 bg-amber-500/[0.08]' : 'bg-white/5'} px-3 py-2">
                     <div class="flex items-center gap-2 min-w-0">
                       ${teamBadgeHTML(pair.home)}
                       <div class="min-w-0">
                         <div class="truncate text-xs font-bold text-white">${pair.home ? pair.home.name : 'TBD'}</div>
-                        <div class="text-[10px] text-slate-400">${pair.seedHome}</div>
+                        <div class="text-[10px] ${isFinal ? 'text-amber-200/70' : 'text-slate-400'}">${pair.seedHome}</div>
                       </div>
                     </div>
-                    <span class="text-sm font-black ${(ko.played || ko.live) ? 'text-[#E0FFC2]' : 'text-slate-500'}">${(ko.played || ko.live) ? ko.homeScore : '-'}${ko.hasPenalties && (ko.played || ko.live) ? ` <span class="text-[11px] font-bold text-sky-300">(${ko.homePen || 0})</span>` : ''}</span>
+                    <span class="text-sm font-black ${(ko.played || ko.live) ? (isFinal ? 'text-amber-300' : 'text-[#E0FFC2]') : 'text-slate-500'}">${(ko.played || ko.live) ? ko.homeScore : '-'}${ko.hasPenalties && (ko.played || ko.live) ? ` <span class="text-[11px] font-bold ${isFinal ? 'text-amber-200' : 'text-sky-300'}">(${ko.homePen || 0})</span>` : ''}</span>
                   </div>
 
-                  <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
+                  <div class="flex items-center justify-between rounded-xl ${isFinal ? 'border border-amber-400/20 bg-amber-500/[0.08]' : 'bg-white/5'} px-3 py-2">
                     <div class="flex items-center gap-2 min-w-0">
                       ${teamBadgeHTML(pair.away)}
                       <div class="min-w-0">
                         <div class="truncate text-xs font-bold text-white">${pair.away ? pair.away.name : 'TBD'}</div>
-                        <div class="text-[10px] text-slate-400">${pair.seedAway}</div>
+                        <div class="text-[10px] ${isFinal ? 'text-amber-200/70' : 'text-slate-400'}">${pair.seedAway}</div>
                       </div>
                     </div>
-                    <span class="text-sm font-black ${(ko.played || ko.live) ? 'text-[#E0FFC2]' : 'text-slate-500'}">${(ko.played || ko.live) ? ko.awayScore : '-'}${ko.hasPenalties && (ko.played || ko.live) ? ` <span class="text-[11px] font-bold text-sky-300">(${ko.awayPen || 0})</span>` : ''}</span>
+                    <span class="text-sm font-black ${(ko.played || ko.live) ? (isFinal ? 'text-amber-300' : 'text-[#E0FFC2]') : 'text-slate-500'}">${(ko.played || ko.live) ? ko.awayScore : '-'}${ko.hasPenalties && (ko.played || ko.live) ? ` <span class="text-[11px] font-bold ${isFinal ? 'text-amber-200' : 'text-sky-300'}">(${ko.awayPen || 0})</span>` : ''}</span>
                   </div>
                 </div>
                 ${
-                  (ko.played || ko.live) && ready
-                    ? (matchScorersPreviewHTML(ko, pair.home, pair.away)
-                        ? `<div class="mt-2.5">${matchScorersPreviewHTML(ko, pair.home, pair.away)}</div>`
-                        : (Number(ko.homeScore) === 0 && Number(ko.awayScore) === 0
-                            ? `<div class="mt-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-center text-[11px] font-semibold text-slate-300">${ko.hasPenalties ? 'Goalless (0–0) · Decided on Penalties' : 'Goalless Draw'}</div>`
-                            : ''))
+                  (ko.played || ko.live) && ready && matchScorersPreviewHTML(ko, pair.home, pair.away)
+                    ? `<div class="mt-2.5">${matchScorersPreviewHTML(ko, pair.home, pair.away)}</div>`
                     : ''
                 }
               </div>
 
+              ${(() => {
+                let winTeam = null;
+                if (ko.played && ready) {
+                  if (Number(ko.homeScore) > Number(ko.awayScore)) winTeam = pair.home;
+                  else if (Number(ko.awayScore) > Number(ko.homeScore)) winTeam = pair.away;
+                  else if (ko.hasPenalties) {
+                    if (Number(ko.homePen || 0) > Number(ko.awayPen || 0)) winTeam = pair.home;
+                    else if (Number(ko.awayPen || 0) > Number(ko.homePen || 0)) winTeam = pair.away;
+                    else if (ko.tossWinner === 'home') winTeam = pair.home;
+                    else if (ko.tossWinner === 'away') winTeam = pair.away;
+                  }
+                }
+                const winBanner = winTeam
+                  ? `<div class="mt-1.5 text-[11px] font-extrabold ${isFinal ? 'text-amber-300' : 'text-[#E0FFC2]'}">${isFinal ? `🏆 ${winTeam.name} — CHAMPIONS` : `${winTeam.name} INTO THE FINAL`}</div>`
+                  : '';
+                return `
               <div class="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
                 <div class="text-[11px] leading-snug ${ko.live ? 'font-bold text-rose-400' : ko.played ? 'text-emerald-400' : 'text-slate-400'}">${
                   ko.live
                     ? '● LIVE'
                     : ko.played
                     ? (ko.hasPenalties
-                        ? `<div>Pen : ${ko.homePen || 0}-${ko.awayPen || 0}</div>${ko.tossWinner ? `<div class="font-bold text-[#E0FFC2]">Toss : ${ko.tossWinner === 'home' ? (pair.home?.name || 'HOME') : (pair.away?.name || 'AWAY')} WON</div>` : ''}`
-                        : 'Completed')
+                        ? `<div>Pen : ${ko.homePen || 0}-${ko.awayPen || 0}</div>${ko.tossWinner ? `<div class="font-bold text-[#E0FFC2]">Toss : ${ko.tossWinner === 'home' ? (pair.home?.name || 'HOME') : (pair.away?.name || 'AWAY')} WON</div>` : ''}${winBanner}`
+                        : `<div>Completed</div>${winBanner}`)
                     : ready
                     ? 'Ready to Play'
                     : 'Awaiting Seeds'
-                }</div>
+                }</div>`;
+              })()}
                 ${
                   isOrganizer
                     ? `<button type="button" data-edit-match="${key}" ${ready ? '' : 'disabled'} class="rounded-lg px-3 py-1 text-xs font-bold transition ${
@@ -1491,7 +1522,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="4" class="py-8 text-center text-sm text-slate-400">
-              No goals recorded yet. Goals appear here once match results are saved.
+              No goals scored yet. Goals appear here once match results are saved.
             </td>
           </tr>
         `;
@@ -1907,7 +1938,7 @@
         const el = document.getElementById(elId);
         el.innerHTML = list.length
           ? list.map((x) => `<div class="flex items-center justify-between"><span>${x.name}</span><span class="font-black text-[#E0FFC2]">${x.goals}</span></div>`).join('')
-          : '<div class="text-slate-400">No goals recorded</div>';
+          : '<div class="text-slate-400">No goals scored</div>';
       };
       renderList(ctx.home.id, 'vm-home-scorers-list');
       renderList(ctx.away.id, 'vm-away-scorers-list');
